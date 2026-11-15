@@ -2,6 +2,10 @@
 
 A recipe management system that transforms unstructured recipe sources ([PDFs](https://en.wikipedia.org/wiki/PDF), web pages) into structured, searchable recipe data. The system uses [LLM](https://en.wikipedia.org/wiki/Large_language_model)-based extraction to parse recipes into structured [JSON](https://en.wikipedia.org/wiki/JSON) format, translates them into multiple languages (English, Spanish, Catalan, Danish), and provides semantic search capabilities via vector embeddings. Built with [Gradio](https://gradio.app/) and exposed via [MCP](https://modelcontextprotocol.io/docs/getting-started/intro) for AI assistant integration.
 
+## Standalone vLLM Dashboards
+
+This repository also includes a standalone text summarizer and food-image analyzer in [`vllm-summarizer/`](vllm-summarizer/). See its [README](vllm-summarizer/README.md) for setup and launch instructions. It has its own dependencies and uses separate vLLM model servers.
+
 ## Prerequisites
 
 - [transformer branch](https://github.com/aislab-hevs/tutorials/tree/transformer): a curated collection of learning resources on the [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) architecture behind [LLMs](https://en.wikipedia.org/wiki/Large_language_model)

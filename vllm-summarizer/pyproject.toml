@@ -1,0 +1,21 @@
+[project]
+name = "vllm-summarizer"
+version = "0.1.0"
+description = "Gradio text summarization and food-image dashboards backed by vLLM"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "gradio>=5.0,<7",
+    "openai>=1.50,<3",
+    "pillow>=10,<13",
+    "vllm>=0.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
