@@ -122,22 +122,17 @@ def user_membership(df: pd.DataFrame, user_id: str) -> pd.DataFrame:
             "fasting_glucose_mg_dl",
         ],
     ].copy()
-
     return result.reset_index(drop=True)
 
 
 def segment_trends(df: pd.DataFrame, risk_group: str, trajectory: str) -> pd.DataFrame:
     dff = df.copy()
-
     if risk_group != "All":
         dff = dff[dff["diabetes_risk_group"] == risk_group]
-
     if trajectory != "All":
         dff = dff[dff["trajectory_label"] == trajectory]
-
     if dff.empty:
         return pd.DataFrame(columns=["date"] + METRICS + ["risk_flag"])
-
     return (
         dff.groupby("date", as_index=False)[METRICS + ["risk_flag"]]
         .mean(numeric_only=True)
@@ -147,13 +142,10 @@ def segment_trends(df: pd.DataFrame, risk_group: str, trajectory: str) -> pd.Dat
 
 def segment_members(df: pd.DataFrame, risk_group: str, trajectory: str) -> pd.DataFrame:
     latest = latest_user_rows(df)
-
     if risk_group != "All":
         latest = latest[latest["diabetes_risk_group"] == risk_group]
-
     if trajectory != "All":
         latest = latest[latest["trajectory_label"] == trajectory]
-
     cols = [
         "user_id",
         "trajectory_label",
@@ -165,45 +157,34 @@ def segment_members(df: pd.DataFrame, risk_group: str, trajectory: str) -> pd.Da
         "adherence_score",
         "risk_flag",
     ]
-
     return (
         latest[cols]
         .sort_values(
             ["risk_flag", "fasting_glucose_mg_dl", "steps"],
-            ascending=[False, False, True]
+            ascending=[False, False, True],
         )
         .reset_index(drop=True)
     )
 
 
-def check_user_in_segment(
-    df: pd.DataFrame,
-    user_id: str,
-    risk_group: str,
-    trajectory: str
-) -> pd.DataFrame:
+def check_user_in_segment(df: pd.DataFrame, user_id: str, risk_group: str, trajectory: str) -> pd.DataFrame:
     latest = latest_user_rows(df)
     user_row = latest.loc[latest["user_id"] == user_id].copy()
-
     if user_row.empty:
-        return pd.DataFrame(
-            [
-                {
-                    "user_id": user_id,
-                    "user_risk_group": None,
-                    "user_trajectory_label": None,
-                    "selected_risk_group": risk_group,
-                    "selected_trajectory": trajectory,
-                    "belongs_to_selected_segment": False,
-                }
-            ]
-        )
-
+        return pd.DataFrame([
+            {
+                "user_id": user_id,
+                "user_risk_group": None,
+                "user_trajectory_label": None,
+                "selected_risk_group": risk_group,
+                "selected_trajectory": trajectory,
+                "belongs_to_selected_segment": False,
+            }
+        ])
     row = user_row.iloc[0]
     in_risk = risk_group == "All" or row["diabetes_risk_group"] == risk_group
     in_traj = trajectory == "All" or row["trajectory_label"] == trajectory
     belongs = in_risk and in_traj
-
     result = {
         "user_id": row["user_id"],
         "user_risk_group": row["diabetes_risk_group"],
@@ -212,5 +193,13 @@ def check_user_in_segment(
         "selected_trajectory": trajectory,
         "belongs_to_selected_segment": belongs,
     }
-
     return pd.DataFrame([result])
+
+
+def segment_user_timeseries(df: pd.DataFrame, risk_group: str, trajectory: str) -> pd.DataFrame:
+    members = segment_members(df, risk_group, trajectory)
+    if members.empty:
+        return pd.DataFrame(columns=["date", "user_id"] + METRICS)
+    user_ids = members["user_id"].tolist()
+    cols = ["date", "user_id"] + METRICS
+    return df.loc[df["user_id"].isin(user_ids), cols].copy().sort_values(["user_id", "date"]).reset_index(drop=True)

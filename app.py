@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 import gradio as gr
 import plotly.express as px
+import plotly.graph_objects as go
 from analysis import (
     load_data,
     dataset_overview,
@@ -14,6 +15,7 @@ from analysis import (
     user_membership,
     check_user_in_segment,
     segment_members,
+    segment_user_timeseries,
 )
 
 DATA_PATH = os.getenv(
@@ -32,6 +34,17 @@ METRIC_CHOICES = [
     "sleep_hours",
     "steps",
     "active_minutes",
+    "fasting_glucose_mg_dl",
+    "adherence_score",
+    "risk_flag",
+]
+
+USER_METRIC_CHOICES = [
+    "calories_in",
+    "sleep_hours",
+    "steps",
+    "active_minutes",
+    "weight_kg",
     "fasting_glucose_mg_dl",
     "adherence_score",
     "risk_flag",
@@ -58,31 +71,75 @@ def plot_user(user_id: str):
     membership = user_membership(df, user_id)
     dff = user_timeseries(df, user_id)
 
-    fig = px.line(
+    combined_fig = px.line(
         dff,
         x="date",
         y=["calories_in", "sleep_hours", "steps", "fasting_glucose_mg_dl"],
-        title=f"User trajectory: {user_id}",
+        title=f"User trajectory overview: {user_id}",
     )
-    fig.update_layout(template="plotly_white", height=500)
+    combined_fig.update_layout(template="plotly_white", height=500)
 
-    return membership, fig, dff.tail(20)
+    figs = []
+    for metric in USER_METRIC_CHOICES:
+        fig = px.line(dff, x="date", y=metric, title=f"{user_id} - {metric}")
+        fig.update_layout(template="plotly_white", height=320)
+        figs.append(fig)
+
+    return membership, combined_fig, *figs, dff.tail(20)
 
 
 def plot_segment(risk_group: str, trajectory: str, metric: str, user_id: str):
     dff = segment_trends(df, risk_group, trajectory)
     members = segment_members(df, risk_group, trajectory)
     membership_check = check_user_in_segment(df, user_id, risk_group, trajectory)
+    background = segment_user_timeseries(df, risk_group, trajectory)
 
-    if dff.empty:
-        empty_fig = px.line(title="No data for selected filters")
-        empty_fig.update_layout(template="plotly_white", height=420)
-        return empty_fig, dff, members, membership_check
+    fig = go.Figure()
 
-    fig = px.line(dff, x="date", y=metric, title=f"Segment trend: {metric}")
-    fig.update_layout(template="plotly_white", height=420)
+    if not background.empty:
+        for uid, udf in background.groupby("user_id"):
+            color = "rgba(180,180,180,0.45)"
+            width = 1
+            if uid == user_id and not membership_check.empty and bool(membership_check.iloc[0]["belongs_to_selected_segment"]):
+                color = "#f2c94c"
+                width = 3
+            fig.add_trace(
+                go.Scatter(
+                    x=udf["date"],
+                    y=udf[metric],
+                    mode="lines",
+                    line=dict(color=color, width=width),
+                    name=uid,
+                    opacity=1,
+                    showlegend=False,
+                    hovertemplate=f"user_id={uid}<br>date=%{{x}}<br>{metric}=%{{y}}<extra></extra>",
+                )
+            )
 
-    return fig, dff.tail(20), members, membership_check
+    if not dff.empty:
+        fig.add_trace(
+            go.Scatter(
+                x=dff["date"],
+                y=dff[metric],
+                mode="lines",
+                line=dict(color="#1f77b4", width=4),
+                name="segment_mean",
+                hovertemplate=f"segment mean<br>date=%{{x}}<br>{metric}=%{{y}}<extra></extra>",
+            )
+        )
+        trend_rows = dff.tail(20)
+    else:
+        trend_rows = dff
+
+    fig.update_layout(
+        template="plotly_white",
+        height=460,
+        title=f"Segment trend: {metric}",
+        xaxis_title="date",
+        yaxis_title=metric,
+    )
+
+    return fig, trend_rows, members, membership_check
 
 
 with gr.Blocks(title="Connect Care Trajectory Dashboard") as demo:
@@ -128,13 +185,33 @@ with gr.Blocks(title="Connect Care Trajectory Dashboard") as demo:
         )
         btn3 = gr.Button("Plot user trajectory")
         user_membership_tbl = gr.Dataframe(label="Selected user membership")
-        user_plot = gr.Plot(label="User trend plot")
+        user_plot = gr.Plot(label="User trajectory overview")
+        user_plot_1 = gr.Plot(label="Calories")
+        user_plot_2 = gr.Plot(label="Sleep")
+        user_plot_3 = gr.Plot(label="Steps")
+        user_plot_4 = gr.Plot(label="Active minutes")
+        user_plot_5 = gr.Plot(label="Weight")
+        user_plot_6 = gr.Plot(label="Fasting glucose")
+        user_plot_7 = gr.Plot(label="Adherence")
+        user_plot_8 = gr.Plot(label="Risk flag")
         user_table = gr.Dataframe(label="Recent user rows")
 
         btn3.click(
             plot_user,
             inputs=[user_dd],
-            outputs=[user_membership_tbl, user_plot, user_table]
+            outputs=[
+                user_membership_tbl,
+                user_plot,
+                user_plot_1,
+                user_plot_2,
+                user_plot_3,
+                user_plot_4,
+                user_plot_5,
+                user_plot_6,
+                user_plot_7,
+                user_plot_8,
+                user_table,
+            ]
         )
 
     with gr.Tab("Segments"):
@@ -156,7 +233,7 @@ with gr.Blocks(title="Connect Care Trajectory Dashboard") as demo:
         seg_user_dd = gr.Dropdown(
             choices=user_choices,
             value=user_choices[0],
-            label="Check whether this user belongs to the selected segment"
+            label="Highlight this user in the segment if present"
         )
 
         btn4 = gr.Button("Plot segment trend")
