@@ -1,0 +1,1669 @@
+{
+  "version": 1,
+  "source_file": "Obesity_risk_recommendations.xlsx",
+  "areas": {
+    "diet": "Diet and food intake patterns",
+    "physical_activity": "Physical activity",
+    "sedentary_screens": "Sedentary behaviour and screens",
+    "sleep": "Sleep and rest",
+    "well_being": "Well-being"
+  },
+  "items": {
+    "eating_healthy": {
+      "key": "eating_healthy",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "How healthy was your eating today?",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Somewhat or very healthy",
+          "messages": {
+            "parent": "Your family's meals are on track. Keep fruit, vegetables and legumes at the centre.",
+            "child": "You ate well this week. Well done!",
+            "family": "Choose together one favourite healthy dish to repeat next week."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Neither healthy nor unhealthy",
+          "messages": {
+            "parent": "Add fruit or vegetables to one more meal this week. The aim is fruit and vegetables at every meal.",
+            "child": "Can you add a fruit or a vegetable to one meal tomorrow? You choose which.",
+            "family": "At the weekend, pick together the fruit and vegetables for the week."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Somewhat or very unhealthy",
+          "messages": {
+            "parent": "Start with one swap at mid-morning or snack time: fruit, nuts, unsweetened dairy or a simple sandwich instead of sweets or pastries.",
+            "child": "This week, swap one sweet snack for fruit, a yogurt or a sandwich. Which one will you try?",
+            "family": "Prepare tomorrow's snack together the evening before."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "ASPCAT etapa escolar"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "meal_preparation": {
+      "key": "meal_preparation",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "How was the meal prepared?",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Home-made most days (from scratch, or using jarred or canned basics)",
+          "messages": {
+            "parent": "Home cooking with fresh food is the base of a healthy diet. Jarred legumes count.",
+            "child": "Food made at home is great. Thanks for helping!",
+            "family": null
+          },
+          "sources": [
+            "ASPCAT alimentació"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Pre-cooked or takeaway 1-2 times a week",
+          "messages": {
+            "parent": "Replace one ready meal this week with a quick home dish. Reduce ultra-processed foods step by step.",
+            "child": "Help choose one dish to cook at home instead of buying it ready.",
+            "family": "Cook one quick dinner together this week."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Pre-cooked or takeaway 3 or more times a week",
+          "messages": {
+            "parent": "Plan the week's dinners in advance and cook 2 dishes at the weekend. Fewer ultra-processed foods means less salt and sugar.",
+            "child": "You can help plan this week's dinners: pick one you like.",
+            "family": "Weekend cooking session: make 2 dishes together for the week."
+          },
+          "sources": [
+            "Petits canvis",
+            "ASPCAT etapa escolar"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "main_meal_preparer": {
+      "key": "main_meal_preparer",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Who usually prepares the main meals?",
+      "questionnaire": "Onboarding questionnaire",
+      "when_collected": "Visit 1",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "A parent or family member, or the school",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Ready-made meals as one of several options",
+          "messages": {
+            "parent": "One simple home recipe a week, with seasonal and local produce.",
+            "child": null,
+            "family": "Choose together the weekly home recipe."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Mainly ready-made, takeaway or delivery",
+          "messages": {
+            "parent": "Start with no-cook meals: wholegrain bread, canned fish or legumes, salad and fruit.",
+            "child": "You can help put together a no-cook dinner: bread, salad, fruit.",
+            "family": "Assemble one no-cook dinner together this week."
+          },
+          "sources": [
+            "Petits canvis",
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "vegetables": {
+      "key": "vegetables",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Vegetables in the meal (cooked, raw, hidden)",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "In most lunches and dinners photographed",
+          "messages": {
+            "parent": "Vegetables at every meal: keep it up.",
+            "child": "You eat lots of vegetables. Try a new colour this week!",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "In about half of meals, or only hidden in sauces or purées",
+          "messages": {
+            "parent": "Keep the hidden vegetables and add a small visible portion. Don't force your child to eat; offer it again another day.",
+            "child": "Try a small piece of a vegetable you can see on your plate. Just one taste is enough.",
+            "family": "Each person picks one vegetable for the week's shopping list."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "In fewer than 1 in 4 main meals",
+          "messages": {
+            "parent": "Start with one vegetable your child accepts, at lunch and dinner. Respect hunger and fullness, and never use food as reward or punishment.",
+            "child": "Which vegetable do you like most? Let's have it more often.",
+            "family": "Go to the market together and let your child choose a vegetable to cook."
+          },
+          "sources": [
+            "Petits canvis",
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "fruit": {
+      "key": "fruit",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Fresh fruit (in the dish or as dessert)",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Fruit on most days",
+          "messages": {
+            "parent": "Fruit every day: well done.",
+            "child": "Fruit every day: super!",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Fruit on some days",
+          "messages": {
+            "parent": "Make fruit the usual dessert and a snack option.",
+            "child": "Pick your favourite fruit for dessert this week.",
+            "family": "Keep a fruit bowl where everyone can see it, and fill it together."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Fruit rarely or never",
+          "messages": {
+            "parent": "Add one piece of fruit a day, at breakfast or as an afternoon snack.",
+            "child": "Have one piece of fruit every day this week. Which one?",
+            "family": "Make a fruit snack together at the weekend (skewers, cut fruit)."
+          },
+          "sources": [
+            "ASPCAT etapa escolar",
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "protein": {
+      "key": "protein",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Protein type (legumes, fish, egg, white meat, red or processed meat)",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Legumes, fish or egg most days; meat no more than 3-4 times a week",
+          "messages": {
+            "parent": "Good balance. Legumes at least 3-4 times a week, fish 2-3, eggs 3-4.",
+            "child": null,
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Meat more than 3-4 times a week",
+          "messages": {
+            "parent": "Swap one meat meal for fish or legumes. Meat no more than 3-4 times a week, especially red and processed meat.",
+            "child": "Try a lentil or chickpea dish this week.",
+            "family": "Choose together a new legume recipe to try."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Red or processed meat in most meals, or cold cuts and sausages often",
+          "messages": {
+            "parent": "Plan a week with legume days (3-4) and fish days (2-3). Keep red and processed meat to a minimum.",
+            "child": "Help mark 'legume days' and 'fish days' on the weekly menu.",
+            "family": "Write the weekly menu together on the fridge."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Petits canvis"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "plate_balance": {
+      "key": "plate_balance",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Plate balance (starchy foods with the rest of the meal)",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Starchy food with vegetables and a protein",
+          "messages": {
+            "parent": "Balanced plate. Choose wholegrain pasta, bread and rice when you can.",
+            "child": null,
+            "family": null
+          },
+          "sources": [
+            "Petits canvis",
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Starchy food with protein, but no vegetables",
+          "messages": {
+            "parent": "Add vegetables to the dish: fruit and vegetables should be part of every meal.",
+            "child": "Add something green or colourful to your pasta or rice.",
+            "family": "Build a 'healthy plate' together at one meal."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Mostly starchy food on its own (plain pasta, bread, rice)",
+          "messages": {
+            "parent": "Change to the wholegrain version and add vegetables and legumes or fish to a dish your child already likes.",
+            "child": "Your favourite pasta can have tomato and courgette too. Want to try?",
+            "family": "Cook your child's favourite dish together, with vegetables added."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "fats_oils": {
+      "key": "fats_oils",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Fats and oils",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Mainly olive oil",
+          "messages": {
+            "parent": "Extra virgin olive oil is the best choice. Keep using it.",
+            "child": null,
+            "family": null
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Butter, cream or mayonnaise in some meals",
+          "messages": {
+            "parent": "Use extra virgin olive oil in one meal where you usually use butter, cream or mayonnaise.",
+            "child": null,
+            "family": "Make a salad dressing with olive oil together."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Butter, cream or mayonnaise in most meals",
+          "messages": {
+            "parent": "Cook and dress with extra virgin olive oil this week; keep cream and mayonnaise for special days.",
+            "child": null,
+            "family": "Make a salad dressing with olive oil together."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "eating_company": {
+      "key": "eating_company",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Eating alone or with family/friends",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "With family or friends most of the time",
+          "messages": {
+            "parent": "Eating together is great. Keep meals screen-free.",
+            "child": "Eating with your family is great.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Alone in about half of meals",
+          "messages": {
+            "parent": "Aim for at least one family meal a day, without screens.",
+            "child": "At dinner, leave the tablet or phone in another room.",
+            "family": "Pick one meal each day to eat together, with screens away."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Alone in most meals",
+          "messages": {
+            "parent": "Start with one shared meal a day, even breakfast.",
+            "child": "Ask your family to have breakfast or dinner together.",
+            "family": "Choose one fixed shared meal and keep it every day."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Petits canvis"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "child_involvement": {
+      "key": "child_involvement",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Child involvement in shopping and cooking",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Helps regularly",
+          "messages": {
+            "parent": "Cooking together builds good habits.",
+            "child": "You're a great helper in the kitchen!",
+            "family": "Let your child choose a seasonal fruit or vegetable to cook."
+          },
+          "sources": [
+            "Petits canvis"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Helps sometimes",
+          "messages": {
+            "parent": "Give your child one fixed task this week.",
+            "child": "Your job this week: wash the vegetables, set the table or choose the fruit.",
+            "family": "Cook one recipe together this week."
+          },
+          "sources": [
+            "ASPCAT catàleg infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Never",
+          "messages": {
+            "parent": "Ages 6-8: wash and tear lettuce. Ages 9-11: measure and mix. Ages 12-14: cook a simple recipe with help.",
+            "child": "Choose a kitchen job you'd like to try.",
+            "family": "Shop for and cook one simple recipe together."
+          },
+          "sources": [
+            "ASPCAT catàleg infants"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "portion_eaten": {
+      "key": "portion_eaten",
+      "area": "diet",
+      "area_label": "Diet and food intake patterns",
+      "item": "Portion eaten",
+      "questionnaire": "Food picture questions",
+      "when_collected": "App · each meal photo",
+      "graded": false,
+      "levels": {},
+      "note": "Not graded. Context only. Respect the child's hunger and fullness; the app never tells a child to eat less or more (Canal Salut)."
+    },
+    "active_time": {
+      "key": "active_time",
+      "area": "physical_activity",
+      "area_label": "Physical activity",
+      "item": "Active time today",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "60 minutes or more",
+          "messages": {
+            "parent": null,
+            "child": "60 minutes of play and sport every day: you did it!",
+            "family": null
+          },
+          "sources": [
+            "Ministerio AF guía",
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "30-59 minutes",
+          "messages": {
+            "parent": "Minutes add up over the day: walking, scooting or cycling to school counts.",
+            "child": "Walk, scoot or cycle to school, and play actively at recess.",
+            "family": "Walk to school together part of the way."
+          },
+          "sources": [
+            "Canal Salut: ser actiu",
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Less than 30 minutes",
+          "messages": {
+            "parent": "60 minutes is about the time often spent on video games or the phone. Help swap part of it for play outside.",
+            "child": "Swap some game or phone time for playing outside. What do you like to play?",
+            "family": "Plan a family outing or walk this weekend."
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "effort": {
+      "key": "effort",
+      "area": "physical_activity",
+      "area_label": "Physical activity",
+      "item": "Effort during active time",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Moderate or vigorous",
+          "messages": {
+            "parent": null,
+            "child": "Getting out of breath is good. Do it at least 3 days a week.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Light only",
+          "messages": {
+            "parent": null,
+            "child": "Try games that make you breathe hard: running, jumping, skipping rope, ball games.",
+            "family": "Play a running or ball game together in the park."
+          },
+          "sources": [
+            "Ministerio AF guía",
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Graded through active time (light and under 30 minutes is red there)",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        }
+      }
+    },
+    "paq_score": {
+      "key": "paq_score",
+      "area": "physical_activity",
+      "area_label": "Physical activity",
+      "item": "PAQ summary score (1-5)",
+      "questionnaire": "PAQ-C / PAQ-A",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "At or above 2.9 (PAQ-C) or 2.75 (PAQ-A)",
+          "messages": {
+            "parent": "At the visit: activity level is good. Keep variety.",
+            "child": null,
+            "family": null
+          },
+          "sources": [
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "2.0 up to the cut-off",
+          "messages": {
+            "parent": "At the visit, agree one weekly goal with the professional. Check sedentary time: more than 2 hours a day?",
+            "child": "Choose one activity goal for this month.",
+            "family": null
+          },
+          "sources": [
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Below 2.0",
+          "messages": {
+            "parent": "At the visit, agree a first step: an after-school activity, an esplai or a sports club.",
+            "child": "Which sport or activity would you like to try?",
+            "family": "Visit a club or esplai together to see what they do."
+          },
+          "sources": [
+            "Canal Salut: ser actiu",
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "school_activity": {
+      "key": "school_activity",
+      "area": "physical_activity",
+      "area_label": "Physical activity",
+      "item": "Activity at school (PE, recess, lunch)",
+      "questionnaire": "PAQ-C / PAQ-A",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Runs and plays quite a bit or hard",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Plays a little",
+          "messages": {
+            "parent": null,
+            "child": "At recess, suggest a game to friends: tag, skipping, ball games.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Sits or stands around most of the time",
+          "messages": {
+            "parent": "Ask the school about La Milla Diària or active breaks in class. Go to school on foot, scooter or bike.",
+            "child": "Walk, scoot or cycle to school, and play an active game at recess.",
+            "family": "Walk or cycle to school together on 2 days this week."
+          },
+          "sources": [
+            "Canal Salut: ser actiu",
+            "ASPCAT centres educatius"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "after_school_weekend": {
+      "key": "after_school_weekend",
+      "area": "physical_activity",
+      "area_label": "Physical activity",
+      "item": "After school, evenings and weekend activity",
+      "questionnaire": "PAQ-C / PAQ-A",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "3 or more active times in each",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "1-2 active times",
+          "messages": {
+            "parent": "Plan one active family plan at the weekend.",
+            "child": "What would you like to do outside this weekend?",
+            "family": "Weekend family walk, bike ride or swim."
+          },
+          "sources": [
+            "Canal Salut: ser actiu",
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "None",
+          "messages": {
+            "parent": "Look for an after-school activity, esplai or sports club near home.",
+            "child": "Pick one activity to try after school.",
+            "family": "Plan one weekend family excursion this month."
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "activity_by_day": {
+      "key": "activity_by_day",
+      "area": "physical_activity",
+      "area_label": "Physical activity",
+      "item": "Activity by day of the week",
+      "questionnaire": "PAQ-C / PAQ-A",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Active on most days",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "3-4 inactive days",
+          "messages": {
+            "parent": "The app will remind you on the inactive days. Short sessions count.",
+            "child": "On your quiet days, do 10 minutes of moving more than once.",
+            "family": null
+          },
+          "sources": [
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "5 or more inactive days",
+          "messages": {
+            "parent": "Pick 2 inactive days and plan play outdoors, ideally in nature.",
+            "child": "Choose 2 days to play outside this week.",
+            "family": "Go to a park or green space together on one of those days."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "screen_time": {
+      "key": "screen_time",
+      "area": "sedentary_screens",
+      "area_label": "Sedentary behaviour and screens",
+      "item": "Recreational screen time today",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Less than 1 hour, or 1-2 hours",
+          "messages": {
+            "parent": null,
+            "child": "Less than 2 hours of screens a day: well done!",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "3-4 hours",
+          "messages": {
+            "parent": "Reduce screens to less than 2 hours a day. Encourage reading, imaginative play and time to be bored.",
+            "child": "Choose one screen-free hour after school: read, draw or play outside.",
+            "family": "Do a screen-free activity together: a board game, reading, cooking."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "More than 4 hours",
+          "messages": {
+            "parent": "Make a family digital plan: clear limits on time, places and devices.",
+            "child": "Help decide the family screen rules.",
+            "family": "Agree the family digital plan together, and no screens at meals for anyone."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "free_time_paq8": {
+      "key": "free_time_paq8",
+      "area": "sedentary_screens",
+      "area_label": "Sedentary behaviour and screens",
+      "item": "Free time described best (PAQ item 8)",
+      "questionnaire": "PAQ-C / PAQ-A",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Physical things in free time 3 or more times a week",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Sometimes (1-2 times a week)",
+          "messages": {
+            "parent": null,
+            "child": "Swap one screen session a week for an activity you enjoy.",
+            "family": "Choose together one active plan to replace a screen session."
+          },
+          "sources": [
+            "Ministerio AF guía"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "All or most free time with little physical effort",
+          "messages": {
+            "parent": "Encourage active breaks when your child sits for a long time at a screen.",
+            "child": "After a long time at a screen: stand up, stretch, move.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "sleep_hours": {
+      "key": "sleep_hours",
+      "area": "sleep",
+      "area_label": "Sleep and rest",
+      "item": "Hours slept last night",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Ages 6-11: 9-10 or more than 10 hours. Ages 12-14: 9-10 hours or more",
+          "messages": {
+            "parent": null,
+            "child": "You slept enough. Keep the same bedtime!",
+            "family": null
+          },
+          "sources": [
+            "Soc. Valenciana Pediatría",
+            "Informe Faros 15"
+          ],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Ages 12-14: 7-8 hours",
+          "messages": {
+            "parent": "Adolescents need 8-10 hours. Help keep regular hours, even at weekends.",
+            "child": "You need 8-10 hours. Keep the same bedtime, even at weekends, and get some light in the morning.",
+            "family": null
+          },
+          "sources": [
+            "Soc. Valenciana Pediatría",
+            "GPC sueño (Anexo 8)"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Less than 7 hours, or 7-8 hours at ages 6-11",
+          "messages": {
+            "parent": "Ages 6-12 need 9-12 hours. Set the same bedtime and wake time every day, for the whole family, and limit screens before bed.",
+            "child": "Go to bed at the same time every night, even at weekends.",
+            "family": "The whole family follows the same evening routine and screen-off time."
+          },
+          "sources": [
+            "Soc. Valenciana Pediatría",
+            "GPC sueño (Anexo 8)"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "sleep_quality": {
+      "key": "sleep_quality",
+      "area": "sleep",
+      "area_label": "Sleep and rest",
+      "item": "Sleep quality last night",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Good or very good",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Fair",
+          "messages": {
+            "parent": "Build a relaxing routine before sleep that ends in the bedroom.",
+            "child": "Before bed: shower, pyjamas, a story or quiet music.",
+            "family": "Do the bedtime routine together: bath, pyjamas, story."
+          },
+          "sources": [
+            "Informe Faros 15",
+            "GPC sueño (Anexo 8)",
+            "Soc. Valenciana Pediatría"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Poor or very poor",
+          "messages": {
+            "parent": "Keep the room dark, quiet and at a comfortable temperature; no vigorous activity 1-2 hours before bed; no cola drinks or chocolate in the evening. If it continues for 4 weeks, the professional is told.",
+            "child": "Avoid cola drinks and chocolate in the evening, and keep your room dark and quiet.",
+            "family": null
+          },
+          "sources": [
+            "GPC sueño (Anexo 8)"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "restedness": {
+      "key": "restedness",
+      "area": "sleep",
+      "area_label": "Sleep and rest",
+      "item": "How rested on waking",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Moderately, very or extremely rested",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "Slightly rested",
+          "messages": {
+            "parent": "Avoid long or late naps.",
+            "child": "If you nap, keep it short (30-45 minutes) and early in the afternoon.",
+            "family": null
+          },
+          "sources": [
+            "GPC sueño (Anexo 8)"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Not at all rested",
+          "messages": {
+            "parent": "Don't let weekend sleep run past 2 extra hours. If your child is not rested despite enough hours for 3+ weeks, the professional is told.",
+            "child": "Don't sleep until midday at weekends: at most 2 extra hours.",
+            "family": null
+          },
+          "sources": [
+            "GPC sueño (Anexo 8)"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "who5_item4_crosscheck": {
+      "key": "who5_item4_crosscheck",
+      "area": "sleep",
+      "area_label": "Sleep and rest",
+      "item": "Item 4: woke up feeling fresh and rested",
+      "questionnaire": "WHO-5 Well-Being Index",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": false,
+      "levels": {},
+      "note": "Cross-check only. If it disagrees with the weekly sleep answers, the professional sees it at the visit."
+    },
+    "who5_child": {
+      "key": "who5_child",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "WHO-5 total, child (raw score x4 = 0-100)",
+      "questionnaire": "WHO-5 Well-Being Index",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Above 50",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "29-50 (low well-being)",
+          "messages": {
+            "parent": "Help your child plan one thing they enjoy each day.",
+            "child": "Plan one thing you enjoy each day. Playing outside with friends helps you feel good.",
+            "family": "Do one fun activity together this week, chosen by your child."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "28 or below",
+          "messages": {
+            "parent": "Your health team will contact you soon. You can also contact your paediatric team if you are worried.",
+            "child": "Thank you for telling us how you feel. Your nurse or doctor will talk with you soon.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": true
+        }
+      }
+    },
+    "who5_parent": {
+      "key": "who5_parent",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "WHO-5 total, parent",
+      "questionnaire": "WHO-5 Well-Being Index",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Above 50",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "29-50",
+          "messages": {
+            "parent": "Keep goals very small this month. Looking after yourself also helps your child.",
+            "child": null,
+            "family": "Choose activities the family can enjoy together."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "28 or below",
+          "messages": {
+            "parent": "Your health team will contact you soon. New goals are paused for now.",
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": true
+        }
+      }
+    },
+    "kidscreen_psychological": {
+      "key": "kidscreen_psychological",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "Psychological well-being (7 items)",
+      "questionnaire": "KIDSCREEN-27",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "T-score 40 or higher",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "T-score below 40",
+          "messages": {
+            "parent": "Encourage self-esteem and emotional education: praise effort, talk about feelings, avoid comments about body or weight.",
+            "child": "It's OK to talk about how you feel. Tell someone you trust.",
+            "family": "Share one good moment of the day at dinner."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Sad, felt so bad, or lonely answered often or always",
+          "messages": {
+            "parent": "Your health team will contact you soon.",
+            "child": "Thank you for telling us how you feel. Your nurse or doctor will talk with you soon.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": true
+        }
+      }
+    },
+    "kidscreen_autonomy_parents": {
+      "key": "kidscreen_autonomy_parents",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "Autonomy and relationship with parents (7 items)",
+      "questionnaire": "KIDSCREEN-27",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "T-score 40 or higher",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "T-score below 40",
+          "messages": {
+            "parent": "Set clear, agreed and consistent rules, and find time to talk every day. Parents of adolescents: see the Diba reading guide on mental health and adolescence.",
+            "child": "You can ask your parents for time to talk.",
+            "family": "10 minutes a day of shared time: a walk, cooking, a game."
+          },
+          "sources": [
+            "Canal Salut: infants",
+            "Diba guia lectura"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Parents never have time or cannot talk with them",
+          "messages": {
+            "parent": "This will be discussed at the next visit.",
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        }
+      }
+    },
+    "kidscreen_social_peers": {
+      "key": "kidscreen_social_peers",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "Social support and peers (4 items)",
+      "questionnaire": "KIDSCREEN-27",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "T-score 40 or higher",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "T-score below 40",
+          "messages": {
+            "parent": "Look for a group activity: a team, an esplai, a club.",
+            "child": "Join a team or club, or invite a classmate to play.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: ser actiu",
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Never spends time with or trusts friends",
+          "messages": {
+            "parent": "This will be discussed at the next visit.",
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        }
+      }
+    },
+    "kidscreen_school": {
+      "key": "kidscreen_school",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "School environment (4 items)",
+      "questionnaire": "KIDSCREEN-27",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "T-score 40 or higher",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "T-score below 40",
+          "messages": {
+            "parent": null,
+            "child": "If something at school worries you, tell your family or your teacher.",
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Very low, together with low psychological well-being",
+          "messages": {
+            "parent": "Your health team will contact you soon.",
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": true
+        }
+      }
+    },
+    "family_support": {
+      "key": "family_support",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "Support from family last week",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Some, a lot or very much",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "A little",
+          "messages": {
+            "parent": "Plan one family activity chosen by your child. Respect, communication and mutual support protect mental health.",
+            "child": "Choose a family activity for this week.",
+            "family": "Do the activity your child chose."
+          },
+          "sources": [
+            "Canal Salut: infants"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Not at all for 3+ weeks, or with low WHO-5",
+          "messages": {
+            "parent": "Your health team will contact you soon.",
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": true
+        }
+      }
+    },
+    "peer_support": {
+      "key": "peer_support",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "Support from friends or classmates last week",
+      "questionnaire": "Weekly mini-questionnaire",
+      "when_collected": "App · every week",
+      "graded": true,
+      "levels": {
+        "green": {
+          "criterion": "Some, a lot or very much",
+          "messages": {
+            "parent": null,
+            "child": null,
+            "family": null
+          },
+          "sources": [],
+          "flag": false
+        },
+        "amber": {
+          "criterion": "A little",
+          "messages": {
+            "parent": null,
+            "child": "Invite a friend to play, cycle or go to the park.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        },
+        "red": {
+          "criterion": "Not at all for 3+ weeks",
+          "messages": {
+            "parent": "Look for group activities rather than solo ones; this will be discussed at the next visit.",
+            "child": "Try a group activity: a team, an esplai, a club.",
+            "family": null
+          },
+          "sources": [
+            "Canal Salut: ser actiu"
+          ],
+          "flag": false
+        }
+      }
+    },
+    "happy_with_self": {
+      "key": "happy_with_self",
+      "area": "well_being",
+      "area_label": "Well-being",
+      "item": "Happy with the way you are",
+      "questionnaire": "KIDSCREEN-27",
+      "when_collected": "Visits 1, 2, 3",
+      "graded": false,
+      "levels": {},
+      "note": "Not graded. If low, all messages use strictly weight-neutral language and avoid body talk."
+    }
+  },
+  "patterns": [
+    {
+      "id": "P1",
+      "name": "Screens instead of play",
+      "when": "Screens amber/red and physical activity amber/red.",
+      "messages": {
+        "parent": "Swap one screen block for outdoor play on the inactive days.",
+        "child": "Swap some screen time for playing outside: 60 minutes is about the time of a game session.",
+        "family": "Plan an outdoor plan together instead of screens on one day."
+      },
+      "areas": [
+        "sedentary_screens",
+        "physical_activity"
+      ],
+      "sources": [
+        "Canal Salut: ser actiu",
+        "Canal Salut: infants"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Late screens, short sleep",
+      "when": "Screens high and sleep hours or restedness red.",
+      "messages": {
+        "parent": "Limit screens before bed and keep the same bedtime every day. Adolescents: phones out of the bedroom.",
+        "child": "Screens off before bed, and the phone charges outside your room.",
+        "family": "Family screen-off time in the evening, for everyone."
+      },
+      "areas": [
+        "sedentary_screens",
+        "sleep"
+      ],
+      "sources": [
+        "Soc. Valenciana Pediatría",
+        "GPC sueño (Anexo 8)"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Tired and inactive",
+      "when": "Sleep red, activity red, WHO-5 items 3 and 4 low.",
+      "messages": {
+        "parent": "Sleep first. Then daily activity in daylight, but no vigorous activity 1-2 hours before bed.",
+        "child": "Go to bed earlier this week; you'll have more energy to play.",
+        "family": "Morning or afternoon walk together in daylight."
+      },
+      "areas": [
+        "sleep",
+        "physical_activity",
+        "well_being"
+      ],
+      "sources": [
+        "Informe Faros 15",
+        "GPC sueño (Anexo 8)"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Convenience meals",
+      "when": "Pre-cooked or takeaway often, and few vegetables.",
+      "messages": {
+        "parent": "One quick home recipe with seasonal vegetables and legumes, matched to your time and budget.",
+        "child": "Help choose this week's quick recipe.",
+        "family": "Cook the quick recipe together."
+      },
+      "areas": [
+        "diet"
+      ],
+      "sources": [
+        "Petits canvis"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Eating alone with screens",
+      "when": "Most meals alone and screens high.",
+      "messages": {
+        "parent": "At least one family meal a day, with no screens at the table.",
+        "child": "Leave the screen away at dinner.",
+        "family": "One shared meal a day, screens off for everyone."
+      },
+      "areas": [
+        "diet",
+        "sedentary_screens"
+      ],
+      "sources": [
+        "Canal Salut: infants"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Picky eater",
+      "when": "Vegetables red and vegetables in the disliked list.",
+      "messages": {
+        "parent": "Offer again and again without forcing; respect hunger and fullness; never use food as a reward.",
+        "child": "Taste one small bite of something new. You don't have to finish it.",
+        "family": "Choose and cook a vegetable together."
+      },
+      "areas": [
+        "diet"
+      ],
+      "sources": [
+        "Canal Salut: infants"
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "Inactive and isolated",
+      "when": "Activity red and peer support low.",
+      "messages": {
+        "parent": "Look for group sports, an esplai or a club.",
+        "child": "Join a team or club with other children.",
+        "family": "Visit a club together to try a session."
+      },
+      "areas": [
+        "physical_activity",
+        "well_being"
+      ],
+      "sources": [
+        "Canal Salut: ser actiu",
+        "Canal Salut: infants"
+      ]
+    },
+    {
+      "id": "P8",
+      "name": "Low mood",
+      "when": "Any well-being flag.",
+      "messages": {
+        "parent": "Coaching is paused. Your health team will contact you.",
+        "child": "Thank you for telling us how you feel. Someone from your health team will talk with you.",
+        "family": null
+      },
+      "areas": [
+        "well_being"
+      ],
+      "sources": [
+        "Canal Salut: infants"
+      ]
+    },
+    {
+      "id": "P9",
+      "name": "Eats mainly at school",
+      "when": "Many photos are school meals, or 'eats at school' barrier.",
+      "messages": {
+        "parent": "Plan breakfast, afternoon snack and dinner to complement the school menu.",
+        "child": "Check the school menu and choose a dinner that goes with it.",
+        "family": "Read the school menu together each week."
+      },
+      "areas": [
+        "diet"
+      ],
+      "sources": [
+        "ASPCAT etapa escolar",
+        "ASPCAT alimentació"
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "Adolescent on their own",
+      "when": "Age 12-14 answering without a parent.",
+      "messages": {
+        "parent": "Support without taking over: let your adolescent choose the goal.",
+        "child": "You choose this week's goal: more sleep, less screen at night, or a new activity.",
+        "family": null
+      },
+      "areas": [
+        "sleep",
+        "well_being"
+      ],
+      "sources": [
+        "GPC sueño (Anexo 8)"
+      ]
+    }
+  ],
+  "risk": {
+    "factor_groups": [
+      {
+        "group": "Early life",
+        "factors": "Gestational age, birth weight and length, weight and length at 12 months (rapid infant weight gain), maternal diabetes, maternal smoking, caesarean birth, breastfeeding, age at complementary foods",
+        "use": "Sets the baseline risk level only. Never the topic of a recommendation."
+      },
+      {
+        "group": "Family",
+        "factors": "Parental height and weight (parental BMI)",
+        "use": "Sets the baseline risk level only. Never the topic of a recommendation."
+      },
+      {
+        "group": "Socioeconomic",
+        "factors": "Parental education and employment, household composition, zip code (area deprivation)",
+        "use": "Sets the baseline risk level only. Never the topic of a recommendation."
+      },
+      {
+        "group": "Biological",
+        "factors": "Age and sex (growth references)",
+        "use": "Sets the baseline risk level only. Never the topic of a recommendation."
+      }
+    ],
+    "baseline_levels": {
+      "low": {
+        "when": "No or one early-life, family or socioeconomic marker",
+        "app_behaviour": "Standard follow-up: one message a week, review at visits 2 and 3."
+      },
+      "medium": {
+        "when": "2-3 markers, or one parent with BMI 30 or above",
+        "app_behaviour": "Two messages a week; the professional sees the weekly summary each month."
+      },
+      "high": {
+        "when": "Rapid infant weight gain, both parents with BMI 30 or above, or 4+ markers",
+        "app_behaviour": "Two messages a week, earlier review when two areas stay red, and a lower threshold for alerts."
+      }
+    },
+    "constraints_policy": {
+      "description": "Allergies, intolerances, dietary choices, disliked foods and practical barriers (time, equipment, access, budget, cultural practices, eating at school) do not produce advice. They remove or adapt recommendations that would not fit the family.",
+      "use": "Filters or adapts messages."
+    }
+  },
+  "sources": {
+    "Petits canvis": {
+      "title": "Petits canvis per menjar millor",
+      "organisation": "Agència de Salut Pública de Catalunya",
+      "link": "https://salutpublica.gencat.cat/ca/ambits/promocio/alimentacio-saludable/petits-canvis-menjar-millor/"
+    },
+    "Canal Salut: infants": {
+      "title": "Infants i adolescència (Canal Salut)",
+      "organisation": "Departament de Salut",
+      "link": "https://canalsalut.gencat.cat/ca/vida-saludable/etapes-de-la-vida/infants-adolescencia/"
+    },
+    "ASPCAT alimentació": {
+      "title": "Alimentació saludable (PReME, Aquí sí: fruita i salut)",
+      "organisation": "Agència de Salut Pública de Catalunya",
+      "link": "https://salutpublica.gencat.cat/ca/ambits/promocio/alimentacio-saludable/"
+    },
+    "ASPCAT etapa escolar": {
+      "title": "Publicaciones en castellano: La alimentación saludable en la etapa escolar; Mejoremos los desayunos y meriendas de los niños",
+      "organisation": "Agència de Salut Pública de Catalunya",
+      "link": "https://salutpublica.gencat.cat/ca/ambits/promocio/alimentacio-saludable/publicacions/en-castella/"
+    },
+    "ASPCAT catàleg infants": {
+      "title": "Catàleg de publicacions d'alimentació saludable per a infants",
+      "organisation": "Agència de Salut Pública de Catalunya",
+      "link": "https://salutpublica.gencat.cat/ca/ambits/promocio/alimentacio-saludable/preme/cataleg-publicacions-alimentacio-saludable-infants/"
+    },
+    "Ministerio AF guía": {
+      "title": "Actividad física y salud en la infancia y la adolescencia",
+      "organisation": "Ministerio de Sanidad / Ministerio de Educación",
+      "link": "https://www.sanidad.gob.es/areas/promocionPrevencion/actividadFisica/guiaInfanciaAdolescencia/home.htm"
+    },
+    "Canal Salut: ser actiu": {
+      "title": "Com ser actiu: infants i joves (Canal Salut)",
+      "organisation": "Departament de Salut",
+      "link": "https://canalsalut.gencat.cat/ca/vida-saludable/activitat-fisica/com-ser-actiu/infant-jove/"
+    },
+    "ASPCAT centres educatius": {
+      "title": "Activitat física als centres educatius (La Milla Diària, Pauses actives)",
+      "organisation": "Agència de Salut Pública de Catalunya",
+      "link": "https://salutpublica.gencat.cat/ca/ambits/promocio/activitat-fisica/centres-educatius/"
+    },
+    "GPC sueño (Anexo 8)": {
+      "title": "GPC sobre trastornos del sueño en la infancia y adolescencia en Atención Primaria (Anexo 8)",
+      "organisation": "Ministerio de Ciencia e Innovación / Agencia Laín Entralgo, 2011",
+      "link": "PDF shared by the team"
+    },
+    "Informe Faros 15": {
+      "title": "Informe Faros 15: El sueño en la infancia y la adolescencia",
+      "organisation": "Hospital Sant Joan de Déu Barcelona",
+      "link": "https://escolasalut.sjdhospitalbarcelona.org/es/observatorio-faros/informes-faros/15-informe-faros-sueno-infancia-adolescencia-impacto-salud-claves-descanso-reparador"
+    },
+    "Soc. Valenciana Pediatría": {
+      "title": "Horas de sueño recomendadas por edad",
+      "organisation": "Sociedad Valenciana de Pediatría",
+      "link": "https://socvalped.com/educacion/2019/horas-sueno-recomendadas-ninos-edad-infancia/"
+    },
+    "Diba guia lectura": {
+      "title": "Guia de lectura: Salut mental i adolescències",
+      "organisation": "Biblioteca Virtual, Diputació de Barcelona",
+      "link": "https://bibliotecavirtual.diba.cat/ca/detall-guia/-/detall/7D2o/GUIA_LECTURA/10934/417812614"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "profile": {"child_id": "demo-002", "age": 11, "language": "es"},
+  "risk_markers": {"rapid_infant_weight_gain": true},
+  "answers": {
+    "sedentary": {"screen_hours_today": 5},
+    "sleep": {"sleep_hours": 7.5, "sleep_quality": "poor"},
+    "well_being": {"who5_child_raw": 6, "kidscreen_distress_often": true, "family_support": "a_little"}
+  },
+  "history": {"weeks_poor_sleep_quality": 3}
+}

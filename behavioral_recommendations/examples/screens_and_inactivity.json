@@ -1,0 +1,13 @@
+{
+  "profile": {"child_id": "demo-001", "age": 10, "sex": "female", "language": "ca"},
+  "risk_markers": {"maternal_smoking": true, "caesarean_birth": true, "mother_bmi": 27.5},
+  "constraints": {"allergies": ["nuts"], "barriers": ["budget"]},
+  "answers": {
+    "diet": {"eating_healthy": "neither", "fruit_day_fraction": 0.4, "alone_meal_fraction": 0.2},
+    "physical_activity": {"active_minutes_today": 20, "effort": "light", "inactive_days_per_week": 5},
+    "sedentary": {"screen_hours_today": 4.5},
+    "sleep": {"sleep_hours": 8, "sleep_quality": "good", "restedness": "slightly"},
+    "well_being": {"who5_child_raw": 16, "family_support": "a_lot", "peer_support": "some"}
+  },
+  "options": {"use_llm": true}
+}

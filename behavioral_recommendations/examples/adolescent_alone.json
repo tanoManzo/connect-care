@@ -1,0 +1,10 @@
+{
+  "profile": {"child_id": "demo-003", "age": 13, "language": "da", "answering_without_parent": true},
+  "answers": {
+    "physical_activity": {"active_minutes_today": 45, "effort": "moderate", "paq_score": 2.4},
+    "sedentary": {"screen_hours_today": 3.5, "free_time_physical_times_per_week": 1},
+    "sleep": {"sleep_hours": 7.5, "sleep_quality": "fair", "restedness": "not_at_all"},
+    "well_being": {"who5_child_raw": 14, "who5_child_item4": 1, "peer_support": "a_little"}
+  },
+  "history": {"weeks_not_rested_despite_enough_sleep": 1, "recently_sent": ["pattern:P2"]}
+}

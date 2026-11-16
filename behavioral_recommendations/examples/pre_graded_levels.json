@@ -1,0 +1,10 @@
+{
+  "profile": {"child_id": "demo-004", "age": 8, "language": "en"},
+  "risk_markers": {"baseline_risk": "high"},
+  "constraints": {"dietary_choices": ["vegetarian"], "disliked_foods": ["broccoli"], "intolerances": ["lactose"], "barriers": ["time"]},
+  "levels": {
+    "meal_preparation": "red", "vegetables": "red", "protein": "amber", "fruit": "red",
+    "eating_company": "red", "screen_time": "red", "child_involvement": "red"
+  },
+  "history": {"consecutive_red_weeks_by_area": {"diet": 3, "sedentary_screens": 2}}
+}
