@@ -78,7 +78,13 @@ Launch the semantic search server:
 API_TOKEN="connect-care" bash launch_search_server.sh
 ```
 
-To enable GPU acceleration, uncomment the `--cuda` flag in `launch_search_server.sh`.
+The search server uses CUDA by default. To run it on CPU instead, remove the `--cuda` flag from `launch_search_server.sh`.
+
+For local-only access without a public Gradio share URL, bind the server to loopback:
+
+```bash
+GRADIO_SERVER_NAME=127.0.0.1 GRADIO_SHARE=false API_TOKEN="connect-care" bash launch_search_server.sh
+```
 
 Optionally set the `API_TOKEN` environment variable to enable authentication for the search API. This value must be provided as the token in requests to access the search endpoints.
 
@@ -123,7 +129,7 @@ QUERY="apple dessert for 2 people, no honey" \
 sh connect_care_recommendation_example.sh
 ```
 
-The JSON contains `recipe`, `updated_recipe`, `latest_calories_in`, and the full `recipes` and `updated_recipes` lists. Calories are fetched from the trajectory API for `USER_ID`; if unavailable, invalid, or timed out, calories default to `0`.
+The JSON contains `recipe`, `updated_recipe`, `latest_calories_in`, and the full `recipes` and `updated_recipes` lists. The recommendation script does not query the trajectory API: calories default to `0`, or can be supplied with the `LATEST_CALORIES` environment variable. Model responses with missing, extra, or reordered recipe IDs are rejected.
 
 Alternatively, query the Gradio API directly:
 
@@ -143,17 +149,17 @@ The argument order is user ID, recipe query, output language (`en`, `es`, `ca`, 
 
 #### Running in tmux
 
-From the project directory:
+From the project directory, start the services in separate windows. These commands use the default demo search token; replace it in both windows for any deployment beyond a demo.
 
 ```bash
-tmux new-session -d -s connect-care -n model 'bash launch_vllm_server.sh; exec bash'
-tmux new-window -t connect-care -n search 'API_TOKEN=connect-care bash launch_search_server.sh; exec bash'
-tmux new-window -t connect-care -n recommendations 'bash launch_ai_search_app.sh; exec bash'
-tmux new-session -d -s connect-care-tunnel -n tunnel 'npx --yes localtunnel --port 7862 --local-host 127.0.0.1; exec bash'
+tmux new-session -d -s connect-care -n model 'VLLM_HOST=127.0.0.1 GPU_MEMORY_UTILIZATION=0.65 bash launch_vllm_server.sh; exec bash'
+tmux new-window -t connect-care -n search 'GRADIO_SERVER_NAME=127.0.0.1 GRADIO_SHARE=false API_TOKEN=connect-care bash launch_search_server.sh; exec bash'
+tmux new-window -t connect-care -n recommendations 'API_TOKEN=connect-care uv run python -c "from ai_search_app import demo; demo.launch(server_name=\"127.0.0.1\", server_port=7862, share=False)"; exec bash'
+tmux new-window -t connect-care -n tunnel 'uv tool run --from nodejs-wheel npx --yes localtunnel --port 7862 --local-host 127.0.0.1; exec bash'
 tmux attach -t connect-care
 ```
 
-Use `tmux attach -t connect-care-tunnel` to see the LocalTunnel URL to share. tmux survives SSH disconnects, not power outages; rerun the commands after a reboot. On the recommendation server, configure `USER_API_ADDRESS`, `SEARCH_API_ADDRESS`, and `LLM_API_ADDRESS` if needed (defaults: localhost ports 8000, 7860, and 3960). Wait for the model and search server to finish loading before querying recommendations.
+Use `tmux select-window -t connect-care:tunnel` to see the LocalTunnel URL. It changes when the tunnel restarts and is public and unauthenticated; do not send sensitive data. The GPU memory setting is chosen for the GB10 with the search model running; adjust it for other machines. tmux survives SSH disconnects, not reboots, and does not automatically restart failed services. On the recommendation server, configure `USER_API_ADDRESS`, `SEARCH_API_ADDRESS`, and `LLM_API_ADDRESS` if needed (defaults: localhost ports 8000, 7860, and 3960). Wait for the model and search server to finish loading before querying recommendations.
 
 ### Move the Recommendation Service to a New Server
 
@@ -192,6 +198,6 @@ USER_API_ADDRESS='http://USER_API_HOST:8000' \
 bash launch_ai_search_app.sh
 ```
 
-Use the same `API_TOKEN` for the search and recommendation services. Replace `USER_API_HOST` with the host running the trajectory API; if it is unavailable, calorie lookup falls back to `0` and the user list falls back to `user_001`. The model and embedding models are downloaded on first use, so allow outbound access to Hugging Face and enough disk space for model weights. vLLM requires a GPU and driver combination supported by the installed vLLM release; verify compatibility for the destination GPU before relying on the default model.
+Use the same `API_TOKEN` for the search and recommendation services. Replace `USER_API_HOST` with the host providing the user list; if it is unavailable, the user list falls back to `user_001`. Calorie values default to `0` unless `LATEST_CALORIES` is set. The model and embedding models are downloaded on first use, so allow outbound access to Hugging Face and enough disk space for model weights. vLLM requires a GPU and driver combination supported by the installed vLLM release; verify compatibility for the destination GPU before relying on the default model.
 
 Keep ports 3960, 7860, and 8000 restricted to localhost or the private network. The current Gradio launchers use `share=True`, which creates public, unauthenticated share URLs; do not use those URLs for sensitive data. Disable public sharing or put the UI behind an authenticated access layer before production use. The LocalTunnel URL from the old server will not transfer; create a new tunnel or configure a stable authenticated public endpoint for port 7862.

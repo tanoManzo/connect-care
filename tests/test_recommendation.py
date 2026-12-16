@@ -27,6 +27,8 @@ RECOMMENDATION = {
 
 class FixtureHandler(BaseHTTPRequestHandler):
     recommendation_payloads = []
+    updated_recipes = [UPDATED_RECIPE]
+    summary_requests = 0
 
     def log_message(self, *args):
         pass
@@ -38,17 +40,8 @@ class FixtureHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.endswith("/summary"):
-            if "/missing/" in self.path:
-                self.respond("{}", 404)
-            else:
-                calories = {
-                    "valid": 1800,
-                    "numeric-string": "1800",
-                    "invalid": "invalid",
-                    "negative": -1,
-                    "null": None,
-                }[self.path.split("/")[-2]]
-                self.respond(json.dumps({"latest_metrics": {"calories_in": calories}}))
+            type(self).summary_requests += 1
+            self.respond(json.dumps({"latest_metrics": {"calories_in": 1800}}))
         elif "/call/run_recipe_search/" in self.path:
             self.respond("event: complete\ndata: " + json.dumps([RECOMMENDATION]) + "\n\n")
         else:
@@ -57,9 +50,10 @@ class FixtureHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         payload = self.rfile.read(int(self.headers["Content-Length"]))
         if self.path.endswith("/completions"):
-            self.respond(json.dumps({"choices": [{"message": {"content": json.dumps([UPDATED_RECIPE])}}]}))
+            self.respond(json.dumps({"choices": [{"message": {"content": json.dumps(self.updated_recipes)}}]}))
         else:
-            self.recommendation_payloads.append(json.loads(payload))
+            request = json.loads(payload)
+            self.recommendation_payloads.append(request)
             self.respond('{"event_id":"fixture"}')
 
 
@@ -77,16 +71,14 @@ class RecommendationTests(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join()
 
-    def test_trajectory_calories_and_fallback(self):
-        for user_id, expected in [
-            ("valid", 1800), ("numeric-string", 1800), ("missing", 0),
-            ("invalid", 0), ("negative", 0), ("null", 0),
-        ]:
-            with self.subTest(user_id=user_id):
+    def test_calories_default_and_explicit_override(self):
+        FixtureHandler.summary_requests = 0
+        for value, expected in [("", 0), ("1800", 1800)]:
+            with self.subTest(value=value):
                 environment = dict(
-                    os.environ, USER_ID=user_id, USER_API_ADDRESS=self.address,
+                    os.environ, USER_ID="valid", USER_API_ADDRESS=self.address,
                     SEARCH_API_ADDRESS=self.address, LLM_API_ADDRESS=self.address,
-                    LATEST_CALORIES="",
+                    LATEST_CALORIES=value,
                 )
                 result = subprocess.run(
                     ["bash", str(PROJECT_DIR / "AI_search.sh")],
@@ -96,6 +88,7 @@ class RecommendationTests(unittest.TestCase):
                 response = json.loads(result.stdout)
                 self.assertEqual(response["latest_calories_in"], expected)
                 self.assertEqual(response["updated_recipes"], [UPDATED_RECIPE])
+        self.assertEqual(FixtureHandler.summary_requests, 0)
 
     def test_recommendation_json_contract(self):
         result = subprocess.CompletedProcess([], 0, json.dumps(RECOMMENDATION), "")
@@ -106,6 +99,35 @@ class RecommendationTests(unittest.TestCase):
         self.assertEqual(response["recipe"], RECIPE)
         self.assertEqual(response["updated_recipe"], UPDATED_RECIPE)
         self.assertEqual(response["latest_calories_in"], 0)
+
+    def test_rejects_invalid_calories(self):
+        for value in ("invalid", "-1"):
+            with self.subTest(value=value):
+                result = subprocess.run(
+                    ["bash", str(PROJECT_DIR / "AI_search.sh")],
+                    env=dict(os.environ, LATEST_CALORIES=value),
+                    capture_output=True, text=True, timeout=15,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("LATEST_CALORIES must be a non-negative number", result.stderr)
+
+    def test_rejects_mismatched_model_output(self):
+        environment = dict(
+            os.environ, LATEST_CALORIES="0", SEARCH_API_ADDRESS=self.address,
+            LLM_API_ADDRESS=self.address,
+        )
+        for updated in ([], [{"id": "wrong", "title": "Incorrect"}]):
+            with self.subTest(updated=updated):
+                FixtureHandler.updated_recipes = updated
+                try:
+                    result = subprocess.run(
+                        ["bash", str(PROJECT_DIR / "AI_search.sh")],
+                        env=environment, capture_output=True, text=True, timeout=15,
+                    )
+                finally:
+                    FixtureHandler.updated_recipes = [UPDATED_RECIPE]
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("vLLM did not return a valid response", result.stderr)
 
     def test_gradio_ui_forwards_top_k(self):
         with patch("ai_search_app.recommend", return_value=RECOMMENDATION) as recommend:

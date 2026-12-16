@@ -15,6 +15,16 @@ LANGUAGE_CODE_TO_NAME = {
     "ca": "Catalan",
     "da": "Danish",
 }
+# Language-specific translation guidelines appended to the system prompt.
+LANGUAGE_GUIDELINES = {
+    "ca": (
+        "- Write normative Catalan (IEC) with correct diacritics and apostrophes.\n"
+        "                - Avoid Spanish calques (castellanismes): use 'mantega' not 'mantequilla', "
+        "'farina' not 'harina', 'safata' not 'bandeja', 'bol' not 'cuenco', 'pastanaga' not 'zanahoria'.\n"
+        "                - Use standard Catalan culinary measures: 'cullerada' (tablespoon), "
+        "'culleradeta' (teaspoon), 'un polsim' (a pinch)."
+    ),
+}
 # ----------------------------------------------------------------------------------------------------
 def translate_recipe(
     recipe: dict,
@@ -40,7 +50,7 @@ def translate_recipe(
                 "role": "system",
                 "content": f"""
                 You are an expert recipe translator.
-                Translate the following recipe from {source_language} into {LANGUAGE_CODE_TO_NAME[target_language]}.
+                Translate the following recipe from {LANGUAGE_CODE_TO_NAME.get(source_language, source_language)} into {LANGUAGE_CODE_TO_NAME[target_language]}.
                 Keep the JSON structure intact.
 
                 IMPORTANT: TRANSLATE ALL RECIPE CONTENT
@@ -57,6 +67,7 @@ def translate_recipe(
                 - Keep proper nouns with correct capitalization.
                 - Output must read naturally to a native speaker with correct grammar,
                   spelling, and diacritics.
+                {LANGUAGE_GUIDELINES.get(target_language, "")}
 
                 This is the schema:
                 {RecipeInfo.model_json_schema()}
@@ -71,6 +82,7 @@ def translate_recipe(
             }
         ],
         text_format=RecipeInfo,
+        temperature=0.1,
     )
 
     translated = response.output_parsed

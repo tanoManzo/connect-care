@@ -71,6 +71,10 @@ def recommend(user_id: str, query: str, output_language: str = "en", top_k: int 
     environment["USER_ID"] = user_id
     environment["QUERY"] = query.strip()
     environment["OUTPUT_LANGUAGE"] = output_language
+    # Search the corpus in the output language: the model then personalizes
+    # same-language text instead of translating, which is faster (speculative
+    # decoding mirrors the prompt) and avoids translation errors.
+    environment["LANGUAGE"] = output_language
     environment["TOP_K"] = str(top_k)
 
     result = subprocess.run(

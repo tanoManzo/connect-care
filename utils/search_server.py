@@ -205,6 +205,19 @@ def _search_ui(
         language=language,
         x_api_token=token,
     )
+
+
+def _environment_flag(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    if value.lower() in {"1", "true", "yes"}:
+        return True
+    if value.lower() in {"0", "false", "no"}:
+        return False
+    raise ValueError(f"{name} must be true or false, got {value!r}")
+
+
 # ----------------------------------------------------------------------------------------------------
 def main():
     """Main entry point for the search server."""
@@ -335,9 +348,9 @@ def main():
             show_progress=False
         )
         demo.launch(
-            server_name="0.0.0.0",  # MUST be 0.0.0.0 to accept external requests
+            server_name=os.getenv("GRADIO_SERVER_NAME", "0.0.0.0"),
             server_port=7860,
-            share=True,
+            share=_environment_flag("GRADIO_SHARE", True),
             mcp_server=True
         )
 # ----------------------------------------------------------------------------------------------------
