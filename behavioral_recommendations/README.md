@@ -51,6 +51,53 @@ python scripts/example_client.py --url http://localhost:7860 --example screens_a
 
 The app works without vLLM: the clinical templates (English) are returned and `llm.error` explains why.
 
+### Persistent tmux session and public tunnel
+
+For the GPU setup used with Gemma, install vLLM 0.20 in a separate environment,
+and install Node.js/npm and tmux. The GPU must have enough memory for the model;
+the first model download may take time. From `behavioral_recommendations`, create
+the app environment as above, then start `tmux new -s behavioral`. Run the
+following in the first window, replacing the executable path with the vLLM
+environment's absolute path:
+
+```bash
+/path/to/vllm-env/bin/vllm serve cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit \
+  --host 127.0.0.1 --port 3960 --max-model-len 32768 \
+  --kv-cache-dtype fp8 --language-model-only --max-num-seqs 4 \
+  --gpu-memory-utilization 0.95
+```
+
+Create another window with `Ctrl-b c` and start the app (use an absolute path
+for the checkout if the window did not start in `behavioral_recommendations`):
+
+```bash
+source .venv/bin/activate
+VLLM_BASE_URL=http://127.0.0.1:3960/v1 \
+VLLM_MODEL=cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit \
+GRADIO_SERVER_NAME=127.0.0.1 GRADIO_SERVER_PORT=7863 ./scripts/run_app.sh
+```
+
+For public access, create a third window in the same directory and run:
+
+```bash
+TUNNEL_SUBDOMAIN=your-preferred-name ./scripts/run_public_tunnel.sh
+```
+
+The script prints the public URL and retries 45 seconds after the tunnel exits.
+`TUNNEL_SUBDOMAIN` is optional and is only a request: localtunnel may assign a
+different URL, including after a retry. Check the tunnel window for the current
+URL. First-time visitors may see a localtunnel password page.
+
+**Public access exposes the app and its API.** The localtunnel reminder is not
+authentication. Configure `GRADIO_USER` and `GRADIO_PASSWORD` before starting
+the app, and do not enter sensitive information into an unprotected instance.
+Do not commit passwords or tokens.
+
+Detach with `Ctrl-b d` and reconnect with `tmux attach -t behavioral`. tmux
+normally survives a client disconnect, subject to the host's session policy; it
+does not restart services after a reboot. To stop everything, run
+`tmux kill-session -t behavioral`.
+
 ### Local development on a Mac (Apple Silicon, no vLLM)
 
 vLLM needs an NVIDIA GPU. On a Mac, serve the same model (4-bit MLX build) with an OpenAI-compatible server:
