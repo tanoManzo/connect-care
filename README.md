@@ -195,3 +195,13 @@ bash launch_ai_search_app.sh
 Use the same `API_TOKEN` for the search and recommendation services. Replace `USER_API_HOST` with the host running the trajectory API; if it is unavailable, calorie lookup falls back to `0` and the user list falls back to `user_001`. The model and embedding models are downloaded on first use, so allow outbound access to Hugging Face and enough disk space for model weights. vLLM requires a GPU and driver combination supported by the installed vLLM release; verify compatibility for the destination GPU before relying on the default model.
 
 Keep ports 3960, 7860, and 8000 restricted to localhost or the private network. The current Gradio launchers use `share=True`, which creates public, unauthenticated share URLs; do not use those URLs for sensitive data. Disable public sharing or put the UI behind an authenticated access layer before production use. The LocalTunnel URL from the old server will not transfer; create a new tunnel or configure a stable authenticated public endpoint for port 7862.
+
+## Behavioral Recommendations API
+
+Weekly behavioral recommendations for children at risk of obesity, their parents and the family (diet, physical activity, screens, sleep, well-being), driven by the clinical rules in `behavioral_recommendations/knowledge_base/Obesity_risk_recommendations.xlsx`, with optional [vLLM](https://docs.vllm.ai/en/latest/) personalisation in English, Spanish, Catalan and Danish. Gradio UI + API endpoints (`/recommend`, `/assess`, `/risk`, ...):
+
+```bash
+uv run python behavioral_recommendations/app.py
+```
+
+See [behavioral_recommendations/README.md](behavioral_recommendations/README.md) for details.

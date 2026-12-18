@@ -1,0 +1,13 @@
+{
+  "profile": {"child_id": "demo-005", "age": 9, "language": "en"},
+  "answers": {
+    "diet": {"eating_healthy": "very_healthy", "precooked_or_takeaway_per_week": 0, "vegetable_meal_fraction": 0.8,
+             "fruit_day_fraction": 0.9, "meat_meals_per_week": 3, "plate_balance": "balanced", "alone_meal_fraction": 0.1,
+             "child_involvement": "sometimes"},
+    "physical_activity": {"active_minutes_today": 75, "effort": "vigorous"},
+    "sedentary": {"screen_hours_today": 1.5},
+    "sleep": {"sleep_hours": 9.5, "sleep_quality": "very_good", "restedness": "very"},
+    "well_being": {"who5_child_raw": 20, "family_support": "very_much", "peer_support": "a_lot"}
+  },
+  "options": {"use_llm": false}
+}
